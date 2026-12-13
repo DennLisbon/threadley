@@ -1,3 +1,4 @@
+import { cacheLife, cacheTag } from "next/cache";
 import { EnrichedCommentNode, nestCommentRows } from "../comment-tree";
 import { PostModel } from "../generated/prisma/models";
 import { prisma } from "../prisma";
@@ -29,6 +30,10 @@ export async function batchAuthorsForIds(
 }
 
 export async function listTags(): Promise<Tag[]> {
+  "use cache";
+  cacheTag("tags");
+  cacheLife("minutes");
+
   const rows = await prisma.tag.findMany({ orderBy: { slug: "asc" } });
   return rows.map((t) => ({
     slug: t.slug,
@@ -119,6 +124,10 @@ async function tagsForPosts(postIds: string[]): Promise<Map<string, string[]>> {
 }
 
 export async function tagPostCounts(): Promise<{ tag: Tag; count: number }[]> {
+  "use cache";
+  cacheTag("tags");
+  cacheLife("minutes");
+
   const allTags = await listTags();
   const rows = await prisma.postTag.groupBy({
     by: ["tagSlug"],
