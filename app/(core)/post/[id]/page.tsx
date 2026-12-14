@@ -11,7 +11,7 @@ import {
   getUserVote,
   listTags,
 } from "@/lib/db/queries";
-import { formatRelativeTime } from "@/lib/format";
+import { TimeAgo } from "@/components/time-ago";
 import { cn } from "@/lib/utils";
 import { UserAvatar } from "@neondatabase/auth/react";
 import { ArrowLeft, MessageSquare, Share2 } from "lucide-react";
@@ -58,7 +58,7 @@ export default async function PostPage({
               u/{author.username}
             </span>
             <span>·</span>
-            <span>{formatRelativeTime(post.createdAt)}</span>
+            <span><TimeAgo date={post.createdAt} /></span>
           </div>
           <h1 className="text-balance text-2xl font-bold leading-tight text-foreground md:text-3xl">
             {post.title}

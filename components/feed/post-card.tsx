@@ -1,4 +1,4 @@
-import { formatRelativeTime } from "@/lib/format";
+import { TimeAgo } from "@/components/time-ago";
 import { Post, Tag, User } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { UserAvatar } from "@neondatabase/auth/react";
@@ -46,7 +46,7 @@ export function PostCard({
             u/{author.username}
           </Link>
           <span>·</span>
-          <span>{formatRelativeTime(post.createdAt)}</span>
+          <span><TimeAgo date={post.createdAt} /></span>
         </div>
         <Link href={`/post/${post.id}`} className="block">
           <h2 className="text-base font-semibold leading-snug text-foreground hover:text-primary">

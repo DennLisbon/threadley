@@ -4,7 +4,7 @@ import { EnrichedCommentNode } from "@/lib/comment-tree";
 import { User } from "@/lib/types";
 import { VoteButtons } from "../feed/vote-buttons";
 import { Badge } from "../ui/badge";
-import { formatRelativeTime } from "@/lib/format";
+import { ClientTimeAgo } from "@/components/client-time-ago";
 import { useState } from "react";
 import { CommentComposer } from "./comment-composer";
 
@@ -42,7 +42,7 @@ export function CommentNode({
               </Badge>
             ) : null}
             <span>·</span>
-            <span>{formatRelativeTime(node.createdAt)}</span>
+            <span><ClientTimeAgo date={node.createdAt} /></span>
           </div>
           <p className="whitespace-pre-wrap text-sm leading-relaxed text-foreground">
             {node.body}
